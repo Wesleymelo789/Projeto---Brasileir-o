@@ -17,16 +17,39 @@ while True:
         }
         lista_time.append(time_unico)
     elif opcao == 2:
-        print('adicionar um resultado de um jogo')
-        time_mandante = input('adicionar um mandante de um jogo')
-        time_visitante = input('adicionar um visitante de um jogo')
+        print('adicionar um resultado de um jogo ')
+        time_mandante = input('adicionar um mandante de um jogo ')
+        time_visitante = input('adicionar um visitante de um jogo ')
         gols_mandante = int(input('digite os gols do mandante! '))
         gols_visitante = int(input('digite os gols do visitante! '))
         if gols_mandante > gols_visitante:
+            for time in lista_time:
+                if time.get('nome') == time_mandante:
+                    time['vitorias'] = time['vitorias'] +1
+                    time['gols_marcados'] = time['gols_marcados'] + gols_mandante
+                    time['gols_sofridos'] = time['gols_sofridos'] + gols_visitante
+                elif time.get('nome') == time_visitante:
+                        time['derrotas'] = time['derrotas'] + 1
+                        time['gols_marcados'] = time['gols_marcados'] + gols_visitante
+                        time['gols_sofridos'] = time['gols_sofridos'] + gols_mandante
             print(f'Time {time_mandante} ganhou +3 pontos')
         elif gols_visitante > gols_mandante:
+            for time in lista_time:
+                if time.get('nome') == time_visitante:
+                    time['vitorias'] = time['vitorias'] +1
+                    time['gols_marcados'] = time['gols_marcados'] + gols_visitante
+                    time['gols_sofridos'] = time['gols_sofridos'] + gols_mandante
+                elif time.get('nome') == time_visitante:
+                        time['derrotas'] = time['derrotas'] + 1
+                        time['gols_marcados'] = time['gols_marcados'] + gols_mandante
+                        time['gols_sofridos'] = time['gols_sofridos'] + gols_visitante
             print(f'Time {time_visitante} ganhou +3 pontos')
         else:
+            for time in lista_time:
+                if time.get('nome') == time_mandante or time.get('nome')== time_visitante:
+                    time['empates'] = time['empates'] + 1
+                    time['gols_marcados'] = time['gols_marcados'] + gols_mandante
+                    time['gols_sofridos'] = time['gols_sofridos'] + gols_visitante
             print(f'Empate! {time_mandante} e {time_visitante} ganharam +1 ponto cada')
 
     elif opcao == 3:
