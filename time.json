@@ -1,0 +1,32 @@
+[
+  {
+    "nome": "Cristiano Ronaldo",
+    "idade": 40,
+    "posicao": "Atacante"
+  },
+  {
+    "nome": "Casemiro",
+    "idade": 33,
+    "posicao": "Volante"
+  },
+  {
+    "nome": "Vinicius Jr",
+    "idade": 25,
+    "posicao": "Ponta"
+  },
+  {
+    "nome": "Neymar",
+    "idade": "31",
+    "posicao": "atacante"
+  },
+  {
+    "nome": "rony",
+    "idade": 28,
+    "posicao": "atacante"
+  },
+  {
+    "nome": "marcelo",
+    "idade": 33,
+    "posicao": "lateral"
+  }
+]
