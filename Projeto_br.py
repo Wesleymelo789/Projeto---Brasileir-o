@@ -1,21 +1,29 @@
-lista_time = []
+from menu_br import exibir_menu
+from classificacao import exibir_classificacao, calcular_pontos_vitoria, calcular_pontos_empates
+from cadastrar_times import carregando_times,cadastrar_time
+from obtendo_time import obter_time_Lista
+
+lista_time = carregando_times()
+
 while True:
-    print(f'--- BRASILEIRÃO CLI ---')
-    print('1 - Adicionar time ')
-    print('2 - Adicionar resultado de um jogo ')
-    print('3 - Ver classificação ')
-    print('0 - Sair')
+    exibir_menu()
     opcao = int(input('digite a opção desejada! '))
     if opcao == 1:
-        time_unico = {
-            'nome' : input('adicionar um time: '),
-            'vitorias': 0,
-            'empates': 0,
-            'derrotas': 0,
-            'gols_marcados':0,
-            'gols_sofridos': 0
-        }
-        lista_time.append(time_unico)
+        nome = input('adicionar um time: ')
+        if None == obter_time_Lista(lista_time,nome):
+            print('time cadastrado com sucesso!')
+            time_unico = {
+                'nome' : nome,
+                'vitorias': 0,
+                'empates': 0,
+                'derrotas': 0,
+                'gols_marcados':0,
+                'gols_sofridos': 0
+            }
+            lista_time.append(time_unico)
+            cadastrar_time(lista_time)
+        else:
+            print('Já existe um time com esse mesmo nome, por favor cadastrar outro time')
     elif opcao == 2:
         print('adicionar um resultado de um jogo ')
         time_mandante = input('adicionar um mandante de um jogo ')
@@ -51,18 +59,9 @@ while True:
                     time['gols_marcados'] = time['gols_marcados'] + gols_mandante
                     time['gols_sofridos'] = time['gols_sofridos'] + gols_visitante
             print(f'Empate! {time_mandante} e {time_visitante} ganharam +1 ponto cada')
-
+        cadastrar_time(lista_time)
     elif opcao == 3:
-        print('=== CLASSIFICAÇÃO ===')
-        print('Pos  Time                      Pts  V   E   D   GP   GC   SG ')
-        for time_unico in lista_time:
-            v= time_unico.get('vitorias')
-            e = time_unico.get('empates')
-            pontos = v * 3 + e
-            d= time_unico.get('derrotas')
-            GP= time_unico.get('gols_marcados')
-            GC= time_unico.get('gols_sofridos')
-            SG = GP - GC
-            print(f'{time_unico.get('nome')} {pontos}  {v}   {e}   {d}   {GP}   {GC}   {SG}')
+        exibir_classificacao(lista_time)
     elif opcao == 0:
         break
+
