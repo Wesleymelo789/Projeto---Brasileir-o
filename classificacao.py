@@ -15,5 +15,5 @@ def calcular_pontos_vitoria(time):
     return time['vitorias'] * 3 + time['empates']
 
 def calcular_pontos_empates(time):
-    return time['empates'] * 1
+    return time['empates'] + 1
 

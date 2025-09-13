@@ -2,10 +2,10 @@
   {
     "nome": "sp",
     "vitorias": 1,
-    "empates": 2,
+    "empates": 3,
     "derrotas": 0,
-    "gols_marcados": 5,
-    "gols_sofridos": 4
+    "gols_marcados": 6,
+    "gols_sofridos": 5
   },
   {
     "nome": "santos",
@@ -18,10 +18,10 @@
   {
     "nome": "palmeiras",
     "vitorias": 0,
-    "empates": 1,
+    "empates": 2,
     "derrotas": 0,
-    "gols_marcados": 1,
-    "gols_sofridos": 1
+    "gols_marcados": 2,
+    "gols_sofridos": 2
   },
   {
     "nome": "flamengo",
